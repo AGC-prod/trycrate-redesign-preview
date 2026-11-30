@@ -865,99 +865,106 @@
     </div>
   </section>
 
-  <!-- ==================== BEAT 1: REAL SHOP-TO-PAID WALKTHROUGH ==================== -->
+  <!-- ==================== BEAT 1: CLIENT-FACING 3-CARD LINEAR BENTO ==================== -->
   <section class="beat" id="workflow">
     <div class="wrap">
       <div class="beat-two-tone reveal">
-        <span data-va="From shop cart to paid invoice." data-vb="One real order, start to finish.">From shop cart to paid invoice.</span>
-        <span class="dim" data-va=" Watch a client build a cart, submit a quote request, approve edits, sign rental docs, and pay - all in Crate." data-vb=" Client builds a cart in your shop, you convert it, they approve, sign, and pay. Zero re-typing."> Watch a client build a cart, submit a quote request, approve edits, sign rental docs, and pay — all in Crate.</span>
+        <span data-va="Effortless for your clients too." data-vb="Zero logins. Zero PDF ping-pong.">Effortless for your clients too.</span>
+        <span class="dim" data-va=" No accounts, no email chains — from public shop cart to live estimate, signed agreement, and paid invoice." data-vb=" Clients pick gear, adjust estimates, sign COIs, and pay from one clean link."> No accounts, no email chains — from public shop cart to live estimate, signed agreement, and paid invoice.</span>
       </div>
 
-      <div class="reveal">
-        <div class="flow-steps" role="tablist" aria-label="Quote-to-paid walkthrough steps">
-          <button class="flow-step active" data-flow-step="0" type="button">
-            <div class="flow-step-num">01</div>
-            <div class="flow-step-title">Shop Cart</div>
-            <div class="flow-step-sub">Client picks gear &amp; submits quote</div>
-            <span class="flow-step-prog"></span>
-          </button>
-          <button class="flow-step" data-flow-step="1" type="button">
-            <div class="flow-step-num">02</div>
-            <div class="flow-step-title">Quote → Estimate</div>
-            <div class="flow-step-sub">Lands in inbox, one-click convert</div>
-            <span class="flow-step-prog"></span>
-          </button>
-          <button class="flow-step" data-flow-step="2" type="button">
-            <div class="flow-step-num">03</div>
-            <div class="flow-step-title">Edit &amp; Accept</div>
-            <div class="flow-step-sub">Adjust gear, client approves link</div>
-            <span class="flow-step-prog"></span>
-          </button>
-          <button class="flow-step" data-flow-step="3" type="button">
-            <div class="flow-step-num">04</div>
-            <div class="flow-step-title">Invoice &amp; E-Sign</div>
-            <div class="flow-step-sub">Converted &amp; rental docs signed</div>
-            <span class="flow-step-prog"></span>
-          </button>
-          <button class="flow-step" data-flow-step="4" type="button">
-            <div class="flow-step-num">05</div>
-            <div class="flow-step-title">Paid in Full</div>
-            <div class="flow-step-sub">Online pay link &amp; $0 balance due</div>
-            <span class="flow-step-prog"></span>
-          </button>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div class="wt-split-toggle-wrap" style="margin-bottom:0;">
-            <div class="wt-split-toggle" role="tablist" aria-label="Switch admin or public view">
-              <button data-wt-pane="admin" type="button">Crate Admin</button>
-              <button class="on" data-wt-pane="client" type="button">Public Page</button>
+      <div class="cb-grid reveal">
+        <!-- Card 1: Public Shop Cart -->
+        <div class="cb-card">
+          <div class="cb-visual">
+            <div class="cb-frag">
+              <div class="cb-frag-head">
+                <span class="cb-brand-chip"><span class="cb-sq amber">A</span>A Good Cause</span>
+                <span class="cb-cart-pill" id="cb-cart-pill">Cart (0)</span>
+              </div>
+              <div class="cb-gear-row">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">ARRI ALEXA Mini LF</div>
+                    <div style="font-size:11px; color:var(--ink-3);">Camera · Dec 2 – Dec 4</div>
+                  </div>
+                  <span class="cb-rate">$1,500/d</span>
+                </div>
+                <div id="cb-shop-action">
+                  <button class="cb-btn-amber" data-cb-shop="add" type="button">Add to Quote</button>
+                </div>
+              </div>
+              <div class="cb-mini-meta"><span>shop.trycrate.co/a-good-cause</span><span>Live availability</span></div>
             </div>
           </div>
-          <button class="flow-ctrl-btn" id="flow-play-btn" type="button" style="margin-left:auto;">Take control</button>
+          <div class="cb-copy">
+            <h3>Public shop &amp; cart</h3>
+            <p>Clients browse your real catalog, pick rental dates, and submit quote requests straight into Crate.</p>
+          </div>
         </div>
 
-        <div class="wt-tablets-stage" id="wt-stage" data-mobile-pane="client">
-          <!-- LEFT VERTICAL TABLET: CRATE ADMIN -->
-          <div class="wt-tablet-col wt-tablet-admin">
-            <div class="wt-tablet-caption-bar">
-              <span class="wt-tablet-role"><span class="wt-role-dot admin"></span>Crate Admin</span>
-              <span class="wt-tablet-url" id="wt-admin-url">app.trycrate.co/quote-requests</span>
-            </div>
-            <div class="wt-tablet-bezel">
-              <div class="wt-tablet-screen">
-                <div class="wt-ipad-bar"><span>9:41</span><span>Crate Admin</span></div>
-                <div class="wt-tablet-body" id="wt-admin-body"></div>
+        <!-- Card 2: Client-Editable Estimate -->
+        <div class="cb-card">
+          <div class="cb-visual">
+            <div class="cb-frag">
+              <div class="cb-frag-head">
+                <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>EST-26-120</span>
+                <span class="cb-status-pill amber" id="cb-est-pill">Awaiting review</span>
+              </div>
+              <div class="cb-est-row">
+                <div>
+                  <div style="font-weight:700; color:var(--ink);">ARRI SkyPanel S60-C</div>
+                  <div style="font-size:11px; color:var(--ink-3);">$350/day · 1 billable day</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="cb-stepper">
+                    <button data-cb-est="-1" type="button">−</button>
+                    <span id="cb-est-qty">1</span>
+                    <button data-cb-est="1" type="button">+</button>
+                  </div>
+                  <strong id="cb-est-line" style="min-width:44px; text-align:right; font-variant-numeric:tabular-nums;">$350</strong>
+                </div>
+              </div>
+              <div class="cb-est-foot">
+                <div style="font-size:12px; color:var(--ink-2);">Total <strong id="cb-est-total" style="color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums;">$1,850</strong></div>
+                <button class="cb-btn-green" id="cb-est-accept" type="button" style="display:inline-flex;align-items:center;gap:5px;">Accept</button>
               </div>
             </div>
           </div>
+          <div class="cb-copy">
+            <h3>Live client estimates</h3>
+            <p>Clients adjust quantities and approve from a single link — no login or PDF back-and-forth.</p>
+          </div>
+        </div>
 
-          <!-- RIGHT VERTICAL TABLET: PUBLIC CLIENT PAGE -->
-          <div class="wt-tablet-col wt-tablet-public">
-            <div class="wt-tablet-caption-bar">
-              <span class="wt-tablet-role"><span class="wt-role-dot client"></span>Public Page (Client)</span>
-              <span class="wt-tablet-url" id="wt-client-url">shop.trycrate.co/a-good-cause</span>
-            </div>
-            <div class="wt-tablet-bezel">
-              <div class="wt-tablet-screen">
-                <div class="wt-ipad-bar"><span>9:41</span><span>Safari · trycrate.co</span></div>
-                <div class="wt-tablet-body" id="wt-client-body"></div>
+        <!-- Card 3: One-Tap E-Sign & Pay -->
+        <div class="cb-card">
+          <div class="cb-visual">
+            <div class="cb-frag">
+              <div class="cb-frag-head">
+                <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>INV-26-760</span>
+                <span class="cb-status-pill amber" id="cb-pay-pill">Balance due</span>
               </div>
+              <div style="padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg-subtle); font-size:11.5px;">
+                <div style="font-weight:700; color:var(--ink);">Rental Agreement &amp; COI Release</div>
+                <div style="color:var(--ink-3); margin-top:2px;">Email OTP verified · Echo Media Group</div>
+              </div>
+              <button class="cb-sign-btn" id="cb-sign-pay" type="button">
+                <span>Sign Agreement &amp; Pay</span>
+                <span style="font-size:11px; opacity:0.85;">$2,200</span>
+              </button>
+              <div class="cb-mini-meta"><span id="cb-pay-bal">Balance due: $2,200</span><span>Card · ACH · Zelle</span></div>
             </div>
           </div>
-
-          <div class="wt-cursor" id="wt-cursor" aria-hidden="true">
-            <span class="wt-ripple"></span>
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4.5 2.5L19.5 12.2L12.7 13.7L15.6 20.3L12.9 21.5L10.1 14.9L5.2 19.2L4.5 2.5Z" fill="#111114" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+          <div class="cb-copy">
+            <h3>E-sign &amp; online pay</h3>
+            <p>OTP-verified rental agreements, COIs, and online payments filed straight back to the invoice.</p>
           </div>
         </div>
+      </div>
 
-        <div style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-          <span id="flow-caption" style="font-size:13.5px; color:var(--ink-2);">1 / 5 · Maya Lin adds an ARRI ALEXA Mini LF &amp; SkyPanel S60-C to the cart builder and submits a quote request.</span>
-          <a class="btn btn-ghost" href="system.html" style="color:var(--blue); font-weight:600;">See all 22 connected modules on the System Map →</a>
-        </div>
+      <div style="margin-top:22px; display:flex; justify-content:flex-end;">
+        <a class="btn btn-ghost" href="system.html" style="color:var(--blue); font-weight:600;">See all 22 connected modules on the System Map →</a>
       </div>
     </div>
   </section>
