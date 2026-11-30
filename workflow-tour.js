@@ -376,24 +376,123 @@
     });
 
     /* ======================================================================
-       Scroll-Driven Horizontal Card Rail with Progressive Velocity Curve
+       Scroll-Driven Horizontal Card Rail → 4×4 Grid Finale
+       - Phase 1 (0.00 – 0.68): Cards 1–3 start aligned, file out right-to-left
+         with progressively increasing velocity until all 16 sweep past
+       - Phase 2 (0.64 – 0.92): All 16 cards file back in from the right into
+         a compact 4×4 grid (clicking any tile jumps back to that card)
+       - Phase 3 (0.92 – 1.00): Settled hold beat before the page continues
        ====================================================================== */
     const runway = document.getElementById("workflow");
+    const viewport = document.getElementById("cb-viewport");
     const track = document.getElementById("cb-track");
+    const finaleEl = document.getElementById("cb-grid-finale");
+    const finaleGrid = document.getElementById("cb-finale-grid");
     const progFill = document.getElementById("cb-rail-prog");
     const countEl = document.getElementById("cb-rail-count");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (runway && track) {
-      const totalCards = track.querySelectorAll(".cb-card").length || 16;
-      let maxShift = 0;
-      let targetX = 0;
-      let currentX = 0;
+      const cards = Array.from(track.querySelectorAll(".cb-card"));
+      const totalCards = cards.length || 16;
+      const tiles = [];
+
+      /* Build 4×4 finale tiles from the 16 cards (single source of truth) */
+      if (finaleGrid) {
+        finaleGrid.innerHTML = "";
+        cards.forEach((card, i) => {
+          const sq = card.querySelector(".cb-sq");
+          const h3 = card.querySelector(".cb-copy h3");
+          const p = card.querySelector(".cb-copy p");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cb-finale-tile";
+
+          const head = document.createElement("div");
+          head.className = "cb-finale-tile-head";
+          if (sq) head.appendChild(sq.cloneNode(true));
+          const title = document.createElement("h4");
+          title.textContent = h3 ? h3.textContent.trim() : `Feature ${i + 1}`;
+          head.appendChild(title);
+          btn.appendChild(head);
+
+          if (p) {
+            const desc = document.createElement("p");
+            desc.textContent = p.textContent.trim();
+            btn.appendChild(desc);
+          }
+
+          btn.addEventListener("click", () => {
+            if (!active) return;
+            const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+            const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+            const targetP1 = Math.min(0.92, i / Math.max(1, totalCards - 1));
+            const targetRaw = targetP1 * 0.62;
+            window.scrollTo({ top: runwayTop + targetRaw * scrollable, behavior: "smooth" });
+          });
+
+          finaleGrid.appendChild(btn);
+          tiles.push(btn);
+        });
+      }
+
+      let sweepShift = 0;
+      let targetRaw = 0;
+      let currentRaw = 0;
       let rafId = 0;
       let active = false;
 
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
       function isDesktopRail() {
         return window.innerWidth > 960 && !reduceMotion.matches;
+      }
+
+      function render(raw) {
+        /* Phase 1: Accelerating horizontal rail sweep */
+        const p1 = clamp(raw / 0.68, 0, 1);
+        const eased = 0.16 * p1 + 0.84 * Math.pow(p1, 2.05);
+        track.style.transform = `translate3d(${(-eased * sweepShift).toFixed(2)}px, 0, 0)`;
+
+        if (viewport) {
+          const railOp = raw <= 0.58 ? 1 : clamp(1 - (raw - 0.58) / 0.10, 0, 1);
+          viewport.style.opacity = railOp.toFixed(3);
+          viewport.style.pointerEvents = railOp < 0.2 ? "none" : "";
+        }
+
+        /* Phase 2 & 3: Staggered 4×4 grid file-in from right + settled hold */
+        const p2 = clamp((raw - 0.64) / 0.28, 0, 1);
+        const tileCount = Math.max(1, tiles.length - 1);
+        for (let i = 0; i < tiles.length; i++) {
+          const tStart = (i / tileCount) * 0.46;
+          const ti = clamp((p2 - tStart) / 0.54, 0, 1);
+          const easeOut = 1 - Math.pow(1 - ti, 3);
+          const tx = (1 - easeOut) * 140;
+          const ty = (1 - easeOut) * 14;
+          const sc = 0.94 + 0.06 * easeOut;
+          tiles[i].style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          tiles[i].style.opacity = easeOut.toFixed(3);
+        }
+
+        if (finaleEl) {
+          const interactive = p2 > 0.65;
+          finaleEl.classList.toggle("interactive", interactive);
+          finaleEl.setAttribute("aria-hidden", interactive ? "false" : "true");
+        }
+
+        if (progFill) {
+          progFill.style.width = `${(clamp(raw / 0.92, 0, 1) * 100).toFixed(1)}%`;
+        }
+        if (countEl) {
+          if (raw < 0.66) {
+            const idx = Math.min(totalCards, Math.max(1, Math.round(1 + eased * (totalCards - 1))));
+            countEl.textContent = `${String(idx).padStart(2, "0")} / ${String(totalCards).padStart(2, "0")}`;
+          } else {
+            countEl.textContent = `All ${totalCards} features`;
+          }
+        }
       }
 
       function measure() {
@@ -401,35 +500,28 @@
         if (!active) {
           runway.style.height = "";
           track.style.transform = "";
-          maxShift = 0;
-          targetX = 0;
-          currentX = 0;
+          if (viewport) {
+            viewport.style.opacity = "";
+            viewport.style.pointerEvents = "";
+          }
+          sweepShift = 0;
+          targetRaw = 0;
+          currentRaw = 0;
           return;
         }
-        maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
-        const runwayHeight = window.innerHeight + Math.min(Math.max(maxShift * 0.58, 1400), 2600);
+        sweepShift = Math.max(0, track.scrollWidth - 80);
+        const runwayHeight = window.innerHeight + Math.min(Math.max(sweepShift * 0.62, 2200), 3400);
         runway.style.height = `${Math.round(runwayHeight)}px`;
         updateTarget();
+        currentRaw = targetRaw;
+        render(currentRaw);
       }
 
       function updateTarget() {
         if (!active) return;
         const rect = runway.getBoundingClientRect();
         const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
-        const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
-
-        // Accelerating velocity curve: gentle pickup as Cards 1–3 file out,
-        // then ramps velocity briskly across Cards 4–16 until scroll returns.
-        const eased = 0.18 * raw + 0.82 * Math.pow(raw, 2.05);
-        targetX = eased * maxShift;
-
-        if (progFill) {
-          progFill.style.width = `${(eased * 100).toFixed(1)}%`;
-        }
-        if (countEl) {
-          const idx = Math.min(totalCards, Math.max(1, Math.round(1 + eased * (totalCards - 1))));
-          countEl.textContent = `${String(idx).padStart(2, "0")} / ${String(totalCards).padStart(2, "0")}`;
-        }
+        targetRaw = clamp(-rect.top / scrollable, 0, 1);
         if (!rafId) {
           rafId = requestAnimationFrame(tick);
         }
@@ -438,14 +530,14 @@
       function tick() {
         rafId = 0;
         if (!active) return;
-        const diff = targetX - currentX;
-        if (Math.abs(diff) < 0.2) {
-          currentX = targetX;
+        const diff = targetRaw - currentRaw;
+        if (Math.abs(diff) < 0.0005) {
+          currentRaw = targetRaw;
         } else {
-          currentX += diff * 0.14;
+          currentRaw += diff * 0.14;
           rafId = requestAnimationFrame(tick);
         }
-        track.style.transform = `translate3d(${(-currentX).toFixed(2)}px, 0, 0)`;
+        render(currentRaw);
       }
 
       measure();

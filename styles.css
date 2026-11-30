@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  /* Crate iOS Clean — Light */
+  /* Crate Clean — Light */
   --bg: #ffffff;
   --bg-subtle: #f7f7f8;
   --bg-app: #f2f2f7;
@@ -41,7 +41,7 @@
 }
 
 html[data-theme="dark"] {
-  /* Crate iOS Clean × Linear Obsidian — Dark */
+  /* Crate Clean × Linear Obsidian — Dark */
   --bg: #08080a;
   --bg-subtle: #0e0e11;
   --bg-app: #0c0c0f;
