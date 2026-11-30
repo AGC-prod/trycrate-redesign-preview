@@ -35,6 +35,9 @@
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --max-w: 1120px;
+  --dot-color: rgba(72, 58, 26, 0.10);
+  --dot-size: 22px;
+  --dot-pattern: radial-gradient(var(--dot-color) 1px, transparent 1.4px);
 }
 
 html[data-theme="dark"] {
@@ -64,6 +67,7 @@ html[data-theme="dark"] {
   --shadow-app: 0 36px 100px -24px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.09);
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
   --shadow-pop: 0 28px 72px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --dot-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Real Crate Appearance Presets (re-themes entire page + live Crate app window) */
@@ -129,7 +133,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--dot-pattern);
+  background-size: var(--dot-size) var(--dot-size);
   color: var(--ink);
   line-height: 1.55;
   font-size: 15px;
@@ -167,13 +173,13 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   width: 100%;
   max-width: 980px;
   height: 52px;
-  padding: 0 10px 0 16px;
-  border-radius: 14px;
+  padding: 0 10px 0 18px;
+  border-radius: 999px;
   background: var(--frost);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--line);
-  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 36px -14px rgba(0, 0, 0, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -198,8 +204,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-2);
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
   transition: color 0.15s, background 0.15s;
 }
 .nav-link:hover { color: var(--ink); background: var(--line); }
@@ -211,6 +217,29 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: 6px;
 }
 
+/* Top-bar Light/Dark Sun & Moon Toggle */
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+.theme-toggle-btn:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+.theme-toggle-btn:active {
+  transform: scale(0.94);
+}
+.theme-toggle-btn .icon-sun { display: none; }
+.theme-toggle-btn .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
+
 /* Sleek Buttons */
 .btn {
   display: inline-flex;
@@ -220,8 +249,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
   transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease), box-shadow 0.16s var(--ease);
   white-space: nowrap;
 }
@@ -247,8 +276,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .btn-ghost:hover { color: var(--ink); }
 .btn-lg {
   font-size: 15px;
-  padding: 11px 22px;
-  border-radius: 10px;
+  padding: 11px 24px;
+  border-radius: 999px;
 }
 
 /* 404 Live Letter Classes */

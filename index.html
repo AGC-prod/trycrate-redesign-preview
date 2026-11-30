@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="app-showcase.css" />
   <link rel="stylesheet" href="workflow-tour.css" />
   <script src="theme-voice.js"></script>
   <style>
@@ -27,7 +26,11 @@
       width: 100%;
       overflow: hidden;
       isolation: isolate;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(62% 52% at 68% 42%, var(--blue-soft), transparent 72%),
+        var(--dot-pattern);
+      background-size: 100% 100%, var(--dot-size) var(--dot-size);
     }
     .hero-copy {
       position: absolute;
@@ -191,7 +194,7 @@
     }
     .linear-floor-shadow {
       position: relative;
-      border-radius: 16px;
+      border-radius: 24px;
       box-shadow:
         0 2px 6px rgba(0, 0, 0, 0.18),
         0 24px 56px -12px rgba(0, 0, 0, 0.36),
@@ -204,23 +207,31 @@
         0 28px 64px -10px rgba(0, 0, 0, 0.78),
         0 56px 110px -20px rgba(0, 0, 0, 0.85);
     }
-    .ca-floating-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
+    .demo-iframe-shell {
+      position: relative;
+      width: 100%;
+      height: 760px;
       background: var(--card);
-      color: var(--ink-2);
-      font-size: 11.5px;
-      font-weight: 600;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      overflow: hidden;
+      border-radius: 24px;
     }
-    .ca-floating-ctrl:hover { border-color: var(--line-2); color: var(--ink); }
+    .demo-iframe-shell iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 24px;
+      background: var(--card);
+      color-scheme: inherit;
+    }
+    @media (max-width: 840px) {
+      .demo-iframe-shell {
+        height: 680px;
+      }
+    }
 
     .browser-frame {
-      border-radius: 18px;
+      border-radius: 24px;
       background: var(--card);
       box-shadow: var(--shadow-app);
       overflow: hidden;
@@ -301,15 +312,15 @@
     /* Real Crate Segmented Pills (used in Pricing toggle) */
     .c-seg {
       display: inline-flex;
-      padding: 3px;
-      border-radius: 9px;
+      padding: 4px;
+      border-radius: 999px;
       background: var(--bg-subtle);
       border: 1px solid var(--line);
       gap: 2px;
     }
     .c-seg button {
-      padding: 5px 12px;
-      border-radius: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-2);
@@ -336,8 +347,20 @@
        03. SPACIOUS RAYCAST-PACED STORY BEATS BELOW THE APP STAGE
        ===================================================================== */
     .beat {
+      position: relative;
       padding: 130px 0;
-      border-top: 1px solid var(--line);
+      border-top: none;
+    }
+    .beat:not(.beat-contrast)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(88%, var(--max-w));
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-2) 22%, var(--line-2) 78%, transparent);
+      pointer-events: none;
     }
     .beat-two-tone {
       max-width: 820px;
@@ -453,7 +476,7 @@
       flex-direction: column;
       gap: 10px;
       padding: 10px;
-      border-radius: 14px;
+      border-radius: 20px;
       border: 1px solid var(--line);
       background: var(--card);
       text-align: left;
@@ -469,7 +492,7 @@
     }
     .theme-preview {
       height: 76px;
-      border-radius: 9px;
+      border-radius: 14px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 30% 1fr;
@@ -525,12 +548,22 @@
     }
 
     .origin-cols {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 56px;
       margin-top: 96px;
       padding-top: 72px;
-      border-top: 1px solid var(--line);
+      border-top: none;
+    }
+    .origin-cols::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-2) 18%, var(--line-2) 82%, transparent);
     }
     .origin-cols p {
       font-size: 16.5px;
@@ -556,18 +589,30 @@
       gap: 14px;
     }
     .price-card {
-      padding: 26px 22px;
-      border-radius: 16px;
+      padding: 28px 24px;
+      border-radius: 24px;
       border: 1px solid var(--line);
       background: var(--card);
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: border-color 0.18s var(--ease);
+      transition: border-color 0.18s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .price-card:hover {
+      border-color: var(--line-2);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
     }
     .price-card.hot {
       border-color: var(--blue);
+      background: radial-gradient(120% 75% at 50% 0%, var(--blue-soft), transparent 62%), var(--card);
       box-shadow: 0 18px 48px -22px var(--blue-soft), 0 0 0 1px var(--blue);
+    }
+    .price-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .price-val {
       font-size: 36px;
@@ -576,6 +621,24 @@
       line-height: 1;
     }
     .price-val span { font-size: 14px; font-weight: 500; color: var(--ink-3); }
+    .price-save-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(2px);
+      pointer-events: none;
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .price-grid.is-annual .price-save-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .price-list {
       list-style: none;
       display: flex;
@@ -612,8 +675,8 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 16px;
-      border-radius: 12px;
+      padding: 10px 18px 10px 12px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink);
@@ -631,9 +694,9 @@
       background: var(--blue-soft);
     }
     .addon-btn .addon-plus {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--blue);
       display: inline-grid;
@@ -657,8 +720,10 @@
     }
 
     .closer {
+      position: relative;
       padding: 140px 0 96px;
       text-align: center;
+      background: radial-gradient(58% 72% at 50% 45%, var(--blue-soft), transparent 72%);
     }
     .closer h2 {
       font-size: clamp(36px, 5vw, 56px);
@@ -705,12 +770,20 @@
         <span>Crate</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link active" href="#app">Product</a>
-        <a class="nav-link" href="#floor">Warehouse</a>
+        <a class="nav-link active" href="#app">Demo</a>
         <a class="nav-link" href="system.html">System Map</a>
         <a class="nav-link" href="#pricing">Pricing</a>
       </nav>
       <div class="nav-right">
+        <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
         <a class="btn btn-ghost" href="https://app.trycrate.co/login" target="_blank" rel="noreferrer">Sign in</a>
         <a class="btn btn-primary" href="#pricing">Start Free</a>
       </div>
@@ -759,211 +832,462 @@
 
     <div class="linear-floor-wrap">
       <div class="app-frame-outer reveal" id="app-frame-outer">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-          <button class="ca-floating-ctrl" id="app-play-btn" type="button">Take control</button>
-        </div>
-        <div class="browser-frame linear-floor-shadow" style="position:relative;">
-          <span id="app-url" style="display:none;">app.trycrate.co/invoices</span>
-
-          <div class="ca-stage" id="ca-stage">
-          <!-- Exact Crate Left Sidebar -->
-          <aside class="ca-sb" aria-label="Crate app navigation">
-            <div class="ca-org-row">
-              <div class="ca-org-left">
-                <span class="ca-org-av">A</span>
-                <span>A Good Cause</span>
-              </div>
-              <span style="opacity:0.5; font-size:11px;">⌄</span>
-            </div>
-
-            <div class="ca-search">
-              <span>Search…</span>
-              <span class="ca-kbd">⌘K</span>
-            </div>
-
-            <button class="ca-nav-btn" data-ca-view="equipment" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
-              Equipment
-            </button>
-
-            <div class="ca-nav-group open-blue">
-              <span class="ca-nav-group-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-                Rentals
-              </span>
-              <span style="font-size:11px;">⌃</span>
-            </div>
-            <button class="ca-nav-btn sub active" data-ca-view="invoices" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
-              Invoices
-            </button>
-            <button class="ca-nav-btn sub" data-ca-view="estimates" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>
-              Estimates
-            </button>
-            <button class="ca-nav-btn sub" data-ca-view="warehouse" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35l10-4.2 10 4.2Z"/><path d="M6 18h12M6 14h12"/></svg>
-              Warehouse
-            </button>
-
-            <button class="ca-nav-btn" data-ca-view="finance" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-              Finance
-            </button>
-            <button class="ca-nav-btn" data-ca-view="people" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-              People
-            </button>
-            <div class="ca-nav-group">
-              <span class="ca-nav-group-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-                Communication
-              </span>
-              <span style="font-size:11px;">⌃</span>
-            </div>
-            <button class="ca-nav-btn sub" data-ca-view="documents" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9l5 5v4"/><path d="M16 17l4-4 2 2-4 4h-2z"/></svg>
-              Documents
-            </button>
-
-            <div class="ca-sb-foot">
-              <a class="ca-nav-btn" href="#workflow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
-                View Shop
-              </a>
-              <button class="ca-nav-btn" id="ca-dark-toggle" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                Dark Mode
-              </button>
-              <a class="ca-nav-btn" href="system.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
-                System Map ↗
-              </a>
-              <div class="ca-user-pill">
-                <span class="ca-user-av">A</span>
-                <div style="min-width:0;">
-                  <div style="font-size:12px; font-weight:600; line-height:1.2;">A Good Cause</div>
-                  <div style="font-size:10.5px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis;">Los Angeles, CA</div>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Live Interactive Crate Main Pane -->
-          <div class="ca-main" id="ca-main"></div>
-
-          <!-- Autopilot Cursor -->
-          <div class="wt-cursor" id="ca-cursor" aria-hidden="true">
-            <span class="wt-ripple"></span>
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4.5 2.5L19.5 12.2L12.7 13.7L15.6 20.3L12.9 21.5L10.1 14.9L5.2 19.2L4.5 2.5Z" fill="#111114" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-          </div>
+        <div class="browser-frame linear-floor-shadow demo-iframe-shell">
+          <iframe
+            id="crate-demo-frame"
+            title="Interactive Crate App Demo"
+            loading="lazy"
+            allow="clipboard-write"
+          ></iframe>
         </div>
       </div>
-    </div>
     </div>
   </section>
 
-  <!-- ==================== BEAT 1: CLIENT-FACING 3-CARD LINEAR BENTO ==================== -->
-  <section class="beat" id="workflow">
-    <div class="wrap">
-      <div class="beat-two-tone reveal">
-        <span data-va="Effortless for your clients too." data-vb="Zero logins. Zero PDF ping-pong.">Effortless for your clients too.</span>
-        <span class="dim" data-va=" No accounts, no email chains — from public shop cart to live estimate, signed agreement, and paid invoice." data-vb=" Clients pick gear, adjust estimates, sign COIs, and pay from one clean link."> No accounts, no email chains — from public shop cart to live estimate, signed agreement, and paid invoice.</span>
+  <!-- ==================== BEAT 1: CONTRASTING SCROLL-DRIVEN FEATURE RAIL ==================== -->
+  <section class="beat beat-contrast cb-runway" id="workflow">
+    <div class="cb-sticky">
+      <div class="wrap cb-head-row reveal">
+        <div class="beat-two-tone">
+          <span data-va="Built for how rental houses actually move." data-vb="Everything that sets Crate apart.">Built for how rental houses actually move.</span>
+          <span class="dim" data-va=" From public shop and live estimates to conflict-free availability, ShareGrid sync, barcode check-in, and L&amp;D — every standout workflow in one place." data-vb=" Zero-login client links, real kit availability, ShareGrid sync, barcode check-in, and L&amp;D — scroll through."> From public shop and live estimates to conflict-free availability, ShareGrid sync, barcode check-in, and L&amp;D — every standout workflow in one place.</span>
+        </div>
+        <div class="cb-rail-meta" aria-hidden="true">
+          <div class="cb-rail-count-row">
+            <span id="cb-rail-count">01 / 16</span>
+            <span class="cb-rail-hint">Scroll →</span>
+          </div>
+          <div class="cb-prog-track">
+            <div class="cb-prog-fill" id="cb-rail-prog"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="cb-grid reveal">
-        <!-- Card 1: Public Shop Cart -->
-        <div class="cb-card">
-          <div class="cb-visual">
-            <div class="cb-frag">
-              <div class="cb-frag-head">
-                <span class="cb-brand-chip"><span class="cb-sq amber">A</span>A Good Cause</span>
-                <span class="cb-cart-pill" id="cb-cart-pill">Cart (0)</span>
+      <div class="cb-viewport">
+        <div class="cb-track" id="cb-track">
+          <!-- Card 1: Public Shop & Cart -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq amber">A</span>A Good Cause</span>
+                  <span class="cb-cart-pill" id="cb-cart-pill">Cart (0)</span>
+                </div>
+                <div class="cb-gear-row">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                      <div style="font-weight:700; color:var(--ink);">ARRI ALEXA Mini LF</div>
+                      <div style="font-size:11px; color:var(--ink-3);">Camera · Dec 2 – Dec 4</div>
+                    </div>
+                    <span class="cb-rate">$1,500/d</span>
+                  </div>
+                  <div id="cb-shop-action">
+                    <button class="cb-btn-amber" data-cb-shop="add" type="button">Add to Quote</button>
+                  </div>
+                </div>
+                <div class="cb-mini-meta"><span>shop.trycrate.co/a-good-cause</span><span>Live availability</span></div>
               </div>
-              <div class="cb-gear-row">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            </div>
+            <div class="cb-copy">
+              <h3>Public shop &amp; cart</h3>
+              <p>Clients browse live inventory, pick dates, and submit quote requests straight into Crate.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Clients Edit Estimates -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>EST-26-120</span>
+                  <span class="cb-status-pill amber" id="cb-est-pill">Awaiting review</span>
+                </div>
+                <div class="cb-est-row">
                   <div>
-                    <div style="font-weight:700; color:var(--ink);">ARRI ALEXA Mini LF</div>
-                    <div style="font-size:11px; color:var(--ink-3);">Camera · Dec 2 – Dec 4</div>
+                    <div style="font-weight:700; color:var(--ink);">ARRI SkyPanel S60-C</div>
+                    <div style="font-size:11px; color:var(--ink-3);">$350/day · 1 billable day</div>
                   </div>
-                  <span class="cb-rate">$1,500/d</span>
-                </div>
-                <div id="cb-shop-action">
-                  <button class="cb-btn-amber" data-cb-shop="add" type="button">Add to Quote</button>
-                </div>
-              </div>
-              <div class="cb-mini-meta"><span>shop.trycrate.co/a-good-cause</span><span>Live availability</span></div>
-            </div>
-          </div>
-          <div class="cb-copy">
-            <h3>Public shop &amp; cart</h3>
-            <p>Clients browse your real catalog, pick rental dates, and submit quote requests straight into Crate.</p>
-          </div>
-        </div>
-
-        <!-- Card 2: Client-Editable Estimate -->
-        <div class="cb-card">
-          <div class="cb-visual">
-            <div class="cb-frag">
-              <div class="cb-frag-head">
-                <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>EST-26-120</span>
-                <span class="cb-status-pill amber" id="cb-est-pill">Awaiting review</span>
-              </div>
-              <div class="cb-est-row">
-                <div>
-                  <div style="font-weight:700; color:var(--ink);">ARRI SkyPanel S60-C</div>
-                  <div style="font-size:11px; color:var(--ink-3);">$350/day · 1 billable day</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <div class="cb-stepper">
-                    <button data-cb-est="-1" type="button">−</button>
-                    <span id="cb-est-qty">1</span>
-                    <button data-cb-est="1" type="button">+</button>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="cb-stepper">
+                      <button data-cb-est="-1" type="button">−</button>
+                      <span id="cb-est-qty">1</span>
+                      <button data-cb-est="1" type="button">+</button>
+                    </div>
+                    <strong id="cb-est-line" style="min-width:44px; text-align:right; font-variant-numeric:tabular-nums;">$350</strong>
                   </div>
-                  <strong id="cb-est-line" style="min-width:44px; text-align:right; font-variant-numeric:tabular-nums;">$350</strong>
+                </div>
+                <div class="cb-est-foot">
+                  <div style="font-size:12px; color:var(--ink-2);">Total <strong id="cb-est-total" style="color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums;">$1,850</strong></div>
+                  <button class="cb-btn-green" id="cb-est-accept" type="button" style="display:inline-flex;align-items:center;gap:5px;">Accept</button>
                 </div>
               </div>
-              <div class="cb-est-foot">
-                <div style="font-size:12px; color:var(--ink-2);">Total <strong id="cb-est-total" style="color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums;">$1,850</strong></div>
-                <button class="cb-btn-green" id="cb-est-accept" type="button" style="display:inline-flex;align-items:center;gap:5px;">Accept</button>
-              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Clients edit estimates</h3>
+              <p>Clients adjust quantities and approve from one link — no login or PDF ping-pong.</p>
             </div>
           </div>
-          <div class="cb-copy">
-            <h3>Live client estimates</h3>
-            <p>Clients adjust quantities and approve from a single link — no login or PDF back-and-forth.</p>
-          </div>
-        </div>
 
-        <!-- Card 3: One-Tap E-Sign & Pay -->
-        <div class="cb-card">
-          <div class="cb-visual">
-            <div class="cb-frag">
-              <div class="cb-frag-head">
-                <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>INV-26-760</span>
-                <span class="cb-status-pill amber" id="cb-pay-pill">Balance due</span>
+          <!-- Card 3: Document Signing -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq blue">AG</span>INV-26-760</span>
+                  <span class="cb-status-pill amber" id="cb-sign-pill">Awaiting signature</span>
+                </div>
+                <div style="padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg-subtle); font-size:11.5px;">
+                  <div style="font-weight:700; color:var(--ink);">Rental Agreement &amp; COI Release</div>
+                  <div style="color:var(--ink-3); margin-top:2px;">Email OTP verified · Echo Media Group</div>
+                </div>
+                <button class="cb-sign-btn" id="cb-sign-btn" type="button">
+                  <span>Sign Agreement</span>
+                  <span style="font-size:11px; opacity:0.85;">One tap</span>
+                </button>
+                <div class="cb-mini-meta"><span>Filed to invoice</span><span>Full audit trail</span></div>
               </div>
-              <div style="padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg-subtle); font-size:11.5px;">
-                <div style="font-weight:700; color:var(--ink);">Rental Agreement &amp; COI Release</div>
-                <div style="color:var(--ink-3); margin-top:2px;">Email OTP verified · Echo Media Group</div>
-              </div>
-              <button class="cb-sign-btn" id="cb-sign-pay" type="button">
-                <span>Sign Agreement &amp; Pay</span>
-                <span style="font-size:11px; opacity:0.85;">$2,200</span>
-              </button>
-              <div class="cb-mini-meta"><span id="cb-pay-bal">Balance due: $2,200</span><span>Card · ACH · Zelle</span></div>
+            </div>
+            <div class="cb-copy">
+              <h3>Document signing</h3>
+              <p>Email-OTP verified rental agreements, COIs, and releases filed straight back to the invoice.</p>
             </div>
           </div>
-          <div class="cb-copy">
-            <h3>E-sign &amp; online pay</h3>
-            <p>OTP-verified rental agreements, COIs, and online payments filed straight back to the invoice.</p>
+
+          <!-- Card 4: Online Pay -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq green">$</span>INV-26-760</span>
+                  <span class="cb-status-pill amber" id="cb-pay-pill">Balance due</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;" id="cb-pay-bal">$2,200 due</div>
+                    <div style="font-size:11px; color:var(--ink-3);">Stripe · ACH · Tracked Zelle</div>
+                  </div>
+                  <button class="cb-inline-copy" id="cb-pay-copy" type="button">Copy link</button>
+                </div>
+                <button class="cb-btn-blue" id="cb-pay-btn" type="button">Pay $2,200</button>
+                <div class="cb-mini-meta"><span>Auto-reconciled</span><span>Zero manual entry</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Online pay</h3>
+              <p>Stripe card and ACH checkout, tracked Zelle payments, and quick-copy payment links for approved balances.</p>
+            </div>
+          </div>
+
+          <!-- Card 5: Conflict-Free Availability Matrix -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq purple">AV</span>Cooke S4/i Set (5x)</span>
+                  <span class="cb-status-pill red" id="cb-avail-pill">Conflict · Dec 3</span>
+                </div>
+                <div class="cb-avail-grid">
+                  <div class="cb-avail-day">
+                    <strong>Dec 2</strong>
+                    <span>1 / 1 out</span>
+                  </div>
+                  <div class="cb-avail-day conflict" id="cb-avail-day3">
+                    <strong>Dec 3</strong>
+                    <span id="cb-avail-day3-txt">2 / 1 req</span>
+                  </div>
+                  <div class="cb-avail-day">
+                    <strong>Dec 4</strong>
+                    <span>1 / 1 out</span>
+                  </div>
+                </div>
+                <button class="cb-btn-blue" id="cb-avail-btn" type="button">Flag sub-rental</button>
+                <div class="cb-mini-meta"><span>Kit &amp; sub-item aware</span><span>Zero double-books</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Conflict-free availability</h3>
+              <p>Real-time kit and sub-item availability flags overlaps before you quote and queues sub-rentals in one click.</p>
+            </div>
+          </div>
+
+          <!-- Card 6: ShareGrid Desk Sync -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq green">SG</span>SG-4918</span>
+                  <span class="cb-status-pill blue" id="cb-sg-pill">New booking</span>
+                </div>
+                <div class="cb-gear-row">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                      <div style="font-weight:700; color:var(--ink);">ARRI Orbiter Kit</div>
+                      <div style="font-size:11px; color:var(--ink-3);">Maya Chen · Dec 5 – Dec 6</div>
+                    </div>
+                    <span class="cb-status-pill green" style="font-size:10.5px;">Pack sheet</span>
+                  </div>
+                  <button class="cb-btn-blue" id="cb-sg-btn" type="button">Sync to Prep</button>
+                </div>
+                <div class="cb-mini-meta"><span id="cb-sg-meta">ShareGrid Desk</span><span>Auto-blocks stock</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>ShareGrid Desk sync</h3>
+              <p>ShareGrid bookings flow straight into your calendar, stock counts, and warehouse pack sheets automatically.</p>
+            </div>
+          </div>
+
+          <!-- Card 7: Kit & Sub-Item Barcode Scanning -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq blue">KT</span>KIT-014 · Mini LF</span>
+                  <span class="cb-status-pill amber" id="cb-kit-pill">3 / 4 packed</span>
+                </div>
+                <div class="cb-check-list">
+                  <div class="cb-check-row done"><span>Body #0412 + Cage</span><span class="cb-check-mark">✓</span></div>
+                  <div class="cb-check-row done"><span>MVF-2 Viewfinder + Cable</span><span class="cb-check-mark">✓</span></div>
+                  <div class="cb-check-row" id="cb-kit-last"><span>2x 2TB Codex Compact Drives</span><span class="cb-check-pending" id="cb-kit-last-mark">Scan</span></div>
+                </div>
+                <button class="cb-btn-blue" id="cb-kit-btn" type="button">Scan last item</button>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Kit &amp; sub-item scanning</h3>
+              <p>Scan cases and cables with your phone or Bluetooth scanner — catch missing pieces before the truck rolls.</p>
+            </div>
+          </div>
+
+          <!-- Card 8: Built-in L&D and Sub-Rentals -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq red">LD</span>INV-26-760</span>
+                  <span class="cb-status-pill red" id="cb-ld-pill">Open claim</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">D-Tap Power Cable</div>
+                    <div style="font-size:11px; color:var(--ink-3);">Missing on return · Check-in #760</div>
+                  </div>
+                  <strong style="font-variant-numeric:tabular-nums; color:var(--ink);">$85</strong>
+                </div>
+                <button class="cb-btn-blue" id="cb-ld-btn" type="button">Add to invoice</button>
+                <div class="cb-mini-meta"><span id="cb-ld-meta">Attached to customer</span><span>No lost recovery</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Built-in L&amp;D &amp; sub-rentals</h3>
+              <p>Missing cables, damage claims, and vendor sub-rentals stay tied to the exact job and invoice automatically.</p>
+            </div>
+          </div>
+
+          <!-- Card 9: Consignor Payouts -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq amber">CN</span>CON-108</span>
+                  <span class="cb-status-pill amber" id="cb-con-pill">Unpaid</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">RED V-Raptor XL</div>
+                    <div style="font-size:11px; color:var(--ink-3);">70 / 30 owner split · 3 days</div>
+                  </div>
+                  <strong style="font-variant-numeric:tabular-nums; color:var(--ink);">$630</strong>
+                </div>
+                <button class="cb-btn-blue" id="cb-con-btn" type="button">Mark paid</button>
+                <div class="cb-mini-meta"><span>Owner: M. Alvarez</span><span>Auto-calculated</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Consignor payouts</h3>
+              <p>Track consigned gear splits, calculate owner payouts per job, and settle balances without spreadsheets.</p>
+            </div>
+          </div>
+
+          <!-- Card 10: Equipment Rental Health -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq teal">RH</span>Mini LF #0412</span>
+                  <span class="cb-status-pill amber" id="cb-health-pill">Service due</span>
+                </div>
+                <div class="cb-avail-grid">
+                  <div class="cb-avail-day">
+                    <strong>78%</strong>
+                    <span>Utilized</span>
+                  </div>
+                  <div class="cb-avail-day resolved">
+                    <strong>142%</strong>
+                    <span>ROI paid</span>
+                  </div>
+                  <div class="cb-avail-day">
+                    <strong>48d</strong>
+                    <span>Out YTD</span>
+                  </div>
+                </div>
+                <button class="cb-btn-blue" id="cb-health-btn" type="button">Log service</button>
+                <div class="cb-mini-meta"><span>Per-unit telemetry</span><span>Maintenance alerts</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Equipment rental health</h3>
+              <p>Monitor utilization, ROI payback, and service intervals across every serialized body and lens.</p>
+            </div>
+          </div>
+
+          <!-- Card 11: Igloohome Smart Access -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq slate">IG</span>Bay 2 Locker</span>
+                  <span class="cb-status-pill amber" id="cb-igloo-pill">PIN pending</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">After-Hours Pickup</div>
+                    <div style="font-size:11px; color:var(--ink-3);">Dec 2 · 08:00 – 10:00 window</div>
+                  </div>
+                  <strong style="font-family:var(--font-mono); color:var(--ink);" id="cb-igloo-code">••••••</strong>
+                </div>
+                <button class="cb-btn-blue" id="cb-igloo-btn" type="button">Generate PIN</button>
+                <div class="cb-mini-meta"><span>Igloohome integration</span><span>Auto-expires</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Igloohome smart access</h3>
+              <p>Auto-generate time-boxed PINs for pickup lockers and warehouse doors tied to each rental window.</p>
+            </div>
+          </div>
+
+          <!-- Card 12: Job Budgets & Margins -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq purple">JB</span>Nike Fall Spot</span>
+                  <span class="cb-status-pill blue" id="cb-bud-pill">In review</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;">$14,200 / $16,500</div>
+                    <div style="font-size:11px; color:var(--ink-3);">3 invoices · 38% net margin</div>
+                  </div>
+                  <span class="cb-status-pill green" style="font-size:10.5px;">On track</span>
+                </div>
+                <button class="cb-btn-blue" id="cb-bud-btn" type="button">Lock budget</button>
+                <div class="cb-mini-meta"><span>Quoted vs. actual</span><span>Live P&amp;L</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Job budgets &amp; margins</h3>
+              <p>Track multi-invoice shoots, quoted vs. actual spend, and real-time job profitability in one view.</p>
+            </div>
+          </div>
+
+          <!-- Card 13: Contractor Payouts -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq teal">CR</span>Devon Ortiz</span>
+                  <span class="cb-status-pill amber" id="cb-crew-pill">Pending</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">Prep Tech · 2 days</div>
+                    <div style="font-size:11px; color:var(--ink-3);">W-9 verified · Nike Fall Spot</div>
+                  </div>
+                  <strong style="font-variant-numeric:tabular-nums; color:var(--ink);">$1,100</strong>
+                </div>
+                <button class="cb-btn-blue" id="cb-crew-btn" type="button">Approve payout</button>
+                <div class="cb-mini-meta"><span>Crew &amp; day rates</span><span>1099 ready</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Contractor payouts</h3>
+              <p>Assign crew and prep techs to jobs, track day rates and W-9s, and queue payouts without spreadsheets.</p>
+            </div>
+          </div>
+
+          <!-- Card 14: Tasks & Floor Handoffs -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq blue">TK</span>INV-26-760</span>
+                  <span class="cb-status-pill amber" id="cb-task-pill">Open</span>
+                </div>
+                <div class="cb-est-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--ink);">Confirm COI before truck load</div>
+                    <div style="font-size:11px; color:var(--ink-3);">Assigned to Sam · Due 4:00 PM</div>
+                  </div>
+                </div>
+                <button class="cb-btn-blue" id="cb-task-btn" type="button">Mark complete</button>
+                <div class="cb-mini-meta"><span>Linked to order</span><span>Zero dropped balls</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Tasks &amp; floor handoffs</h3>
+              <p>Assign prep checks, COI follow-ups, and repair tickets to teammates tied straight to the order.</p>
+            </div>
+          </div>
+
+          <!-- Card 15: Unified Client Messages -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq slate">EM</span>Echo Media</span>
+                  <span class="cb-status-pill blue" id="cb-msg-pill">1 unread</span>
+                </div>
+                <div style="padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg-subtle); font-size:11.5px;">
+                  <div style="font-weight:600; color:var(--ink);">"Can we add 2x C-stands to EST-26-120?"</div>
+                  <div style="color:var(--ink-3); margin-top:2px;">Thread linked · EST-26-120</div>
+                </div>
+                <button class="cb-btn-blue" id="cb-msg-btn" type="button">Send quick reply</button>
+                <div class="cb-mini-meta"><span>Email &amp; reminders</span><span>Full order history</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Unified client messages</h3>
+              <p>Keep client threads, quote updates, and payment reminders attached to the exact customer and order.</p>
+            </div>
+          </div>
+
+          <!-- Card 16: Custom Themes & Branding -->
+          <div class="cb-card">
+            <div class="cb-visual">
+              <div class="cb-frag">
+                <div class="cb-frag-head">
+                  <span class="cb-brand-chip"><span class="cb-sq blue">TH</span>Appearance</span>
+                  <span class="cb-status-pill blue" id="cb-theme-pill">iOS Clean</span>
+                </div>
+                <div class="cb-swatch-row">
+                  <button class="cb-swatch-btn active" data-cb-theme="ios-clean" data-cb-theme-label="iOS Clean" type="button"><span class="preset-dot" style="background:#007aff;"></span>Clean</button>
+                  <button class="cb-swatch-btn" data-cb-theme="agc-gold" data-cb-theme-label="AGC Gold" type="button"><span class="preset-dot" style="background:#ffc500;"></span>Gold</button>
+                  <button class="cb-swatch-btn" data-cb-theme="monolith" data-cb-theme-label="Monolith" type="button"><span class="preset-dot" style="background:#c8a96e;"></span>Mono</button>
+                  <button class="cb-swatch-btn" data-cb-theme="signal" data-cb-theme-label="Signal" type="button"><span class="preset-dot" style="background:#5ba4e6;"></span>Signal</button>
+                </div>
+                <div class="cb-mini-meta"><span>Try clicking a theme</span><span>Syncs to client links</span></div>
+              </div>
+            </div>
+            <div class="cb-copy">
+              <h3>Custom themes &amp; branding</h3>
+              <p>Six native themes or your own colors across the workspace, public shop, and branded link previews.</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:22px; display:flex; justify-content:flex-end;">
+      <div class="wrap cb-foot-wrap">
         <a class="btn btn-ghost" href="system.html" style="color:var(--blue); font-weight:600;">See all 22 connected modules on the System Map →</a>
       </div>
     </div>
@@ -1087,7 +1411,7 @@
 
         <div class="c-seg" id="billing-seg" role="group" aria-label="Billing interval">
           <button class="on" data-interval="monthly" type="button">Monthly</button>
-          <button data-interval="annual" type="button">Annual <span style="opacity:0.7;">−20%</span></button>
+          <button data-interval="annual" type="button">Annual <span style="opacity:0.75;">Up to −20%</span></button>
         </div>
       </div>
 
@@ -1097,7 +1421,10 @@
             <strong>Starter</strong>
             <span style="font-size:11.5px; color:var(--ink-3);">Coming soon</span>
           </div>
-          <div class="price-val tab" data-mo="9">$9<span>/mo</span></div>
+          <div class="price-val-row">
+            <div class="price-val tab" data-mo="9" data-annual-discount="0.10">$9<span>/mo</span></div>
+            <span class="price-save-pill">−10%</span>
+          </div>
           <div style="font-size:13px; color:var(--ink-2);">Send your own · 1 seat</div>
           <ul class="price-list">
             <li>Unlimited invoices &amp; estimates</li>
@@ -1113,7 +1440,10 @@
             <strong>Core</strong>
             <span style="font-size:11.5px; color:var(--ink-3);">Coming soon</span>
           </div>
-          <div class="price-val tab" data-mo="29">$29<span>/mo</span></div>
+          <div class="price-val-row">
+            <div class="price-val tab" data-mo="29" data-annual-discount="0.10">$29<span>/mo</span></div>
+            <span class="price-save-pill">−10%</span>
+          </div>
           <div style="font-size:13px; color:var(--ink-2);">Run my shop · 1 seat</div>
           <ul class="price-list">
             <li>Everything in Starter</li>
@@ -1129,7 +1459,10 @@
             <strong>Team</strong>
             <span style="font-size:11.5px; color:var(--ink-3);">Roadmap</span>
           </div>
-          <div class="price-val tab" data-mo="49">$49<span>/mo</span></div>
+          <div class="price-val-row">
+            <div class="price-val tab" data-mo="49" data-annual-discount="0.15">$49<span>/mo</span></div>
+            <span class="price-save-pill">−15%</span>
+          </div>
           <div style="font-size:13px; color:var(--ink-2);">Run jobs with a crew · 3 seats</div>
           <ul class="price-list">
             <li>Everything in Core</li>
@@ -1145,7 +1478,10 @@
             <strong>Pro</strong>
             <span class="pay-pill paid">Available in beta</span>
           </div>
-          <div class="price-val tab" data-mo="159">$159<span>/mo</span></div>
+          <div class="price-val-row">
+            <div class="price-val tab" data-mo="159" data-annual-discount="0.20">$159<span>/mo</span></div>
+            <span class="price-save-pill">−20%</span>
+          </div>
           <div style="font-size:13px; color:var(--ink-2);">Full operation · 5 seats</div>
           <ul class="price-list">
             <li>Everything in Team · Unlimited gear</li>
@@ -1197,7 +1533,7 @@
         <span>· by A Good Cause LLC · Los Angeles</span>
       </div>
       <div style="display:flex; gap:20px;">
-        <a href="#app">Product</a>
+        <a href="#app">Demo</a>
         <a href="system.html">System Map</a>
         <a href="#pricing">Pricing</a>
       </div>
@@ -1223,8 +1559,66 @@
 
   <!-- REAL LIVE 404 CRATE BUNDLE (three + cannon-es + crateModel + crateLetters + crateScene) -->
   <script src="crate-404-bundle.js"></script>
-  <script src="app-showcase.js"></script>
   <script src="workflow-tour.js"></script>
+  <script>
+    /* Real Embedded Crate /demo Viewer Bridge (theme, preset, scroll-triggered autopilot) */
+    (function () {
+      const frame = document.getElementById("crate-demo-frame");
+      if (!frame) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      const demoPort = params.get("demoPort") || "9174";
+      const baseOrigin = params.get("demoSrc")
+        ? params.get("demoSrc").replace(/\/+$/, "")
+        : isLocal
+          ? `http://${window.location.hostname}:${demoPort}/demo`
+          : "https://app.trycrate.co/demo";
+
+      const initialTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      const initialPreset = document.documentElement.getAttribute("data-preset") || "ios-clean";
+      const sep = baseOrigin.includes("?") ? "&" : "?";
+      frame.src = `${baseOrigin}${sep}embed=1&wait=1&theme=${encodeURIComponent(initialTheme)}&preset=${encodeURIComponent(initialPreset)}`;
+
+      let ready = false;
+      let inView = false;
+
+      function post(msg) {
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage(msg, "*");
+        }
+      }
+
+      function syncTheme() {
+        const mode = document.documentElement.getAttribute("data-theme") || "dark";
+        const preset = document.documentElement.getAttribute("data-preset") || "ios-clean";
+        post({ type: "crate-demo:theme", mode, preset });
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.source !== frame.contentWindow || !event.data || typeof event.data !== "object") return;
+        if (event.data.type === "crate-demo:ready") {
+          ready = true;
+          syncTheme();
+          if (inView) post({ type: "crate-demo:start" });
+        }
+      });
+
+      window.addEventListener("crate:theme", syncTheme);
+      window.addEventListener("crate:preset", syncTheme);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            inView = en.isIntersecting;
+            if (ready) post({ type: inView ? "crate-demo:start" : "crate-demo:pause" });
+          });
+        },
+        { threshold: 0.2 },
+      );
+      io.observe(frame);
+    })();
+  </script>
 
   <script>
     /* 1. Mount the REAL live 404 crate full-page */
@@ -1262,14 +1656,17 @@
       }
     })();
 
-    /* 9. Real Pricing Monthly / Annual (-20%) Toggle (exact PricingPage.tsx math) */
+    /* 9. Real Pricing Monthly / Annual Toggle (Starter/Core -10%, Team -15%, Pro -20%) */
+    const priceGrid = document.querySelector(".price-grid");
     document.querySelectorAll("#billing-seg [data-interval]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const annual = btn.getAttribute("data-interval") === "annual";
         document.querySelectorAll("#billing-seg [data-interval]").forEach((b) => b.classList.toggle("on", b === btn));
+        if (priceGrid) priceGrid.classList.toggle("is-annual", annual);
         document.querySelectorAll(".price-val[data-mo]").forEach((el) => {
           const mo = Number(el.getAttribute("data-mo"));
-          const v = annual ? mo * 0.8 : mo;
+          const disc = Number(el.getAttribute("data-annual-discount") || 0.2);
+          const v = annual ? mo * (1 - disc) : mo;
           const fmt = Number.isInteger(v) ? `$${v}` : `$${v.toFixed(2)}`;
           el.innerHTML = `${fmt}<span>/mo</span>`;
         });

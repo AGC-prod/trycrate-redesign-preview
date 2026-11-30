@@ -17,6 +17,12 @@
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === mode);
     });
+    const nextLabel = resolved === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", nextLabel);
+      btn.setAttribute("title", nextLabel);
+      btn.setAttribute("aria-pressed", String(resolved === "dark"));
+    });
     window.dispatchEvent(new CustomEvent("crate:theme", { detail: { mode, resolved } }));
   }
 
@@ -30,6 +36,7 @@
     document.querySelectorAll("[data-preset-btn]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-preset-btn") === (preset || "ios-clean"));
     });
+    window.dispatchEvent(new CustomEvent("crate:preset", { detail: { preset: preset || "ios-clean" } }));
   }
 
   function applyVoice(voice) {
@@ -60,6 +67,12 @@
 
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
       btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
     });
     document.querySelectorAll("[data-voice-btn]").forEach((btn) => {
       btn.addEventListener("click", () => applyVoice(btn.getAttribute("data-voice-btn")));
