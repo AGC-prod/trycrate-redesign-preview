@@ -1,0 +1,318 @@
+/* ==========================================================================
+   CRATE — Sleek Minimalist Design System (v2)
+   Linear restraint · Raycast scroll rhythm · Authentic Crate iOS-Clean surfaces
+   Automatic OS Light/Dark sync + all 6 real Crate Appearance presets
+   ========================================================================== */
+
+:root {
+  /* Crate iOS Clean — Light */
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --bg-app: #f2f2f7;
+  --bg-sidebar: #f5f5f7;
+  --card: #ffffff;
+  --card-hover: #fafafa;
+  --ink: #0a0a0c;
+  --ink-2: #636369;
+  --ink-3: #8e8e93;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-2: rgba(0, 0, 0, 0.14);
+  --blue: #007aff;
+  --blue-hover: #0062d6;
+  --blue-soft: rgba(0, 122, 255, 0.1);
+  --on-accent: #ffffff;
+  --green: #18a957;
+  --green-soft: rgba(24, 169, 87, 0.12);
+  --amber: #d98200;
+  --amber-soft: rgba(217, 130, 0, 0.13);
+  --red: #e53935;
+  --red-soft: rgba(229, 57, 53, 0.11);
+  --frost: rgba(255, 255, 255, 0.78);
+  --shadow-app: 0 24px 80px -24px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -10px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 20px 56px -14px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --max-w: 1120px;
+}
+
+html[data-theme="dark"] {
+  /* Crate iOS Clean × Linear Obsidian — Dark */
+  --bg: #08080a;
+  --bg-subtle: #0e0e11;
+  --bg-app: #0c0c0f;
+  --bg-sidebar: #111114;
+  --card: #151519;
+  --card-hover: #1b1b20;
+  --ink: #f5f5f7;
+  --ink-2: #9898a0;
+  --ink-3: #64646c;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --blue: #0a84ff;
+  --blue-hover: #409cff;
+  --blue-soft: rgba(10, 132, 255, 0.16);
+  --on-accent: #ffffff;
+  --green: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.15);
+  --amber: #ff9f0a;
+  --amber-soft: rgba(255, 159, 10, 0.16);
+  --red: #ff453a;
+  --red-soft: rgba(255, 69, 58, 0.15);
+  --frost: rgba(12, 12, 15, 0.76);
+  --shadow-app: 0 36px 100px -24px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-pop: 0 28px 72px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Real Crate Appearance Presets (re-themes entire page + live Crate app window) */
+html[data-preset="classic"]:not([data-theme="dark"]) {
+  --bg: #f4f5f7; --bg-subtle: #eceef2; --bg-app: #f4f5f7; --bg-sidebar: #17213a;
+  --card: #ffffff; --ink: #17213a; --blue: #e59400; --blue-hover: #c98000;
+  --blue-soft: rgba(229, 148, 0, 0.12); --on-accent: #17213a;
+}
+html[data-preset="classic"][data-theme="dark"] {
+  --bg: #080d18; --bg-subtle: #0d1424; --bg-app: #0b1120; --bg-sidebar: #0e1628;
+  --card: #121b30; --ink: #edf0f7; --blue: #f5a623; --blue-hover: #ffb845;
+  --blue-soft: rgba(245, 166, 35, 0.16); --on-accent: #17213a;
+}
+html[data-preset="agc-gold"]:not([data-theme="dark"]) {
+  --bg: #fbf8f0; --bg-subtle: #f3eee2; --bg-app: #f8f4ea; --bg-sidebar: #1f1a0d;
+  --card: #ffffff; --ink: #1f1a0d; --blue: #d99b00; --blue-hover: #bd8600;
+  --blue-soft: rgba(217, 155, 0, 0.13); --on-accent: #1f1a0d;
+}
+html[data-preset="agc-gold"][data-theme="dark"] {
+  --bg: #110d06; --bg-subtle: #191309; --bg-app: #151008; --bg-sidebar: #1b1409;
+  --card: #21190c; --ink: #f4f0e7; --blue: #f5aa00; --blue-hover: #ffbe2e;
+  --blue-soft: rgba(245, 170, 0, 0.17); --on-accent: #1f1a0d;
+}
+html[data-preset="monolith"]:not([data-theme="dark"]) {
+  --bg: #f5f3ef; --bg-subtle: #ece9e3; --bg-app: #f2efe9; --bg-sidebar: #141414;
+  --card: #ffffff; --ink: #111111; --blue: #a68548; --blue-hover: #8d703b;
+  --blue-soft: rgba(166, 133, 72, 0.13); --on-accent: #ffffff;
+}
+html[data-preset="monolith"][data-theme="dark"] {
+  --bg: #0a0a0a; --bg-subtle: #111111; --bg-app: #0f0f0f; --bg-sidebar: #141414;
+  --card: #181818; --ink: #edeae4; --blue: #c8a96e; --blue-hover: #d9be8a;
+  --blue-soft: rgba(200, 169, 110, 0.16); --on-accent: #0f0f0f;
+}
+html[data-preset="signal"]:not([data-theme="dark"]) {
+  --bg: #f0f4f8; --bg-subtle: #e6edf5; --bg-app: #eef3f8; --bg-sidebar: #0c1f3a;
+  --card: #ffffff; --ink: #0c1f3a; --blue: #2578c7; --blue-hover: #1d64a8;
+  --blue-soft: rgba(37, 120, 199, 0.12); --on-accent: #ffffff;
+}
+html[data-preset="signal"][data-theme="dark"] {
+  --bg: #081322; --bg-subtle: #0d1c32; --bg-app: #0a1729; --bg-sidebar: #0e1f37;
+  --card: #122643; --ink: #eaf1f9; --blue: #5ba4e6; --blue-hover: #7bb8ee;
+  --blue-soft: rgba(91, 164, 230, 0.17); --on-accent: #0c1f3a;
+}
+html[data-preset="tracer"]:not([data-theme="dark"]) {
+  --bg: #f8f4ee; --bg-subtle: #f0e9df; --bg-app: #f5efe6; --bg-sidebar: #2c2418;
+  --card: #ffffff; --ink: #2c2418; --blue: #b37d46; --blue-hover: #996939;
+  --blue-soft: rgba(179, 125, 70, 0.13); --on-accent: #ffffff;
+}
+html[data-preset="tracer"][data-theme="dark"] {
+  --bg: #15100b; --bg-subtle: #1d160f; --bg-app: #19130d; --bg-sidebar: #201810;
+  --card: #261d14; --ink: #f1ebe3; --blue: #d9a06c; --blue-hover: #e4b488;
+  --blue-soft: rgba(217, 160, 108, 0.17); --on-accent: #2c2418;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  overflow-x: clip;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.tab { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ==========================================================================
+   FLOATING RAYCAST × LINEAR TOP NAV
+   ========================================================================== */
+.nav-wrap {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.site-nav {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 980px;
+  height: 52px;
+  padding: 0 10px 0 16px;
+  border-radius: 14px;
+  background: var(--frost);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.brand img { width: 22px; height: 26px; object-fit: contain; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-link:hover { color: var(--ink); background: var(--line); }
+.nav-link.active { color: var(--ink); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sleek Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 7px 14px;
+  border-radius: 9px;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease), box-shadow 0.16s var(--ease);
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--blue);
+  color: var(--on-accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-ink {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn-ink:hover { opacity: 0.88; }
+.btn-soft {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+}
+.btn-soft:hover { background: var(--bg-subtle); }
+.btn-ghost { color: var(--ink-2); }
+.btn-ghost:hover { color: var(--ink); }
+.btn-lg {
+  font-size: 15px;
+  padding: 11px 22px;
+  border-radius: 10px;
+}
+
+/* 404 Live Letter Classes */
+.crate-letter-ink { color: var(--ink); }
+.crate-letter-accent { color: var(--blue); }
+
+/* Raycast-smooth Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition: opacity 0.85s var(--ease), transform 0.9s var(--ease);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Discreet Prototype Switcher (bottom-right) */
+.proto-bar {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--frost);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-card);
+  font-size: 11.5px;
+}
+.proto-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.proto-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.proto-btn:hover { color: var(--ink); }
+.proto-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 780px) {
+  .nav-links { display: none; }
+  .wrap { padding: 0 20px; }
+  .proto-bar { left: 12px; right: 12px; justify-content: center; border-radius: 14px; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

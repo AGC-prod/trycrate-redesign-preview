@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Crate Two Side-by-Side Vertical Tablet Views (Admin LEFT · Public RIGHT)
+   - Styled identically to real Crate app & real Crate public pages
+   - Smaller views (< 840px): clean segmented Admin | Public toggle
+   - Slower autopilot cursor gliding across both tablets + instant takeover
+   ========================================================================== */
+
+.wt-split-toggle-wrap {
+  display: none;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.wt-split-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--line);
+  gap: 3px;
+}
+.wt-split-toggle button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all 0.14s ease;
+}
+.wt-split-toggle button.on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Two side-by-side vertical tablet stage */
+.wt-tablets-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 1020px;
+  margin: 0 auto;
+  user-select: none;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+.wt-tablet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.wt-tablet-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.wt-tablet-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.wt-role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.wt-role-dot.admin { background: var(--blue); }
+.wt-role-dot.client { background: #f59e0b; }
+.wt-tablet-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* Realistic Vertical Tablet Bezel */
+.wt-tablet-bezel {
+  border-radius: 30px;
+  padding: 12px;
+  background: #141519;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.22),
+    0 24px 56px -14px rgba(0, 0, 0, 0.36);
+}
+.wt-tablet-screen {
+  border-radius: 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+}
+
+/* Tablet Status Bar */
+.wt-ipad-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px 6px;
+  background: var(--card);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.wt-tablet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+/* Real Crate Top App Bar inside Admin & Public Tablets */
+.wt-app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.wt-brand-sm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.wt-av-amber {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #f59e0b;
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+}
+.wt-av-blue {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.wt-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Slower, silky animated autopilot cursor */
+.wt-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  transform: translate3d(120px, 120px, 0);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  opacity: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+}
+.wt-cursor.visible { opacity: 1; }
+.wt-cursor.clicking svg { transform: scale(0.86); }
+.wt-cursor svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.14s ease;
+}
+.wt-ripple {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  background: var(--blue-soft);
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+.wt-cursor.clicking .wt-ripple {
+  animation: wtClickPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes wtClickPulse {
+  0% { opacity: 0.9; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes wtSyncPulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4); border-color: var(--blue); }
+  100% { box-shadow: 0 0 0 10px rgba(0, 122, 255, 0); }
+}
+.wt-pulse { animation: wtSyncPulse 1s ease-out; }
+
+/* Exact Crate Public Shop & Admin Primitives */
+.wt-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #f59e0b;
+  color: #111114;
+  font-weight: 700;
+  font-size: 12px;
+}
+.wt-shop-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.wt-gear-card {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.wt-gear-img {
+  height: 66px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-size: 20px;
+}
+.wt-gear-body {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wt-gear-title { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.wt-rate-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .wt-rate-pill { color: #fbbf24; }
+.wt-add-btn {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #f59e0b;
+  color: #111114;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.wt-in-cart-row { display: flex; align-items: center; gap: 5px; }
+.wt-remove-btn {
+  flex: 1;
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+.wt-mini-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.wt-mini-step button { width: 15px; height: 15px; display: grid; place-items: center; color: var(--ink-2); }
+
+.wt-card {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+}
+.wt-card-pad { padding: 12px 14px; }
+.wt-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.wt-item-row:last-child { border-bottom: none; }
+.wt-avail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  margin-right: 6px;
+}
+.wt-green-banner {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+.wt-sheet-cat {
+  padding: 6px 13px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+}
+.wt-btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.wt-btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wt-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.wt-sign-box {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wt-sign-box.signed {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* Smaller screens (< 840px): single tablet + Admin / Public toggle */
+@media (max-width: 840px) {
+  .wt-split-toggle-wrap { display: flex; }
+  .wt-tablets-stage { grid-template-columns: 1fr; max-width: 480px; }
+  .wt-tablets-stage[data-mobile-pane="admin"] .wt-tablet-public { display: none; }
+  .wt-tablets-stage[data-mobile-pane="client"] .wt-tablet-admin { display: none; }
+}
